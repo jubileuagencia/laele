@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Ele</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        h1 {
+            color: #eee;
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        #btn-la-ele {
+            background: linear-gradient(135deg, #e94560, #0f3460);
+            color: #ffffff;
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            font-weight: 700;
+            font-family: inherit;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: clamp(1rem, 3vw, 1.5rem) clamp(2rem, 8vw, 4rem);
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 8px 32px rgba(233, 69, 96, 0.4);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #btn-la-ele:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(233, 69, 96, 0.6);
+        }
+
+        #btn-la-ele:active {
+            transform: scale(0.98);
+        }
+
+        #btn-la-ele.pulse {
+            animation: pulse 0.4s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.98); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        #fallback {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>La Ele</h1>
+        <button type="button" id="btn-la-ele">La Ele</button>
+        <p id="fallback" hidden>Seu navegador nao suporta sintese de voz.</p>
+    </main>
+
+    <script>
+        const btn = document.getElementById('btn-la-ele');
+        const fallback = document.getElementById('fallback');
+
+        if (!('speechSynthesis' in window)) {
+            fallback.hidden = false;
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            btn.style.cursor = 'not-allowed';
+        } else {
+            btn.addEventListener('click', function () {
+                speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance('lá ele');
+                utterance.lang = 'pt-BR';
+                utterance.rate = 1.0;
+                utterance.pitch = 1.0;
+
+                speechSynthesis.speak(utterance);
+
+                btn.classList.remove('pulse');
+                void btn.offsetWidth;
+                btn.classList.add('pulse');
+            });
+
+            btn.addEventListener('animationend', function () {
+                btn.classList.remove('pulse');
+            });
+        }
+    </script>
+</body>
+</html>
